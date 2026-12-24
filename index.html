@@ -1028,7 +1028,7 @@ async function host(){
  const qUI=()=>{$('#qBtn').textContent=W&&W.q>=3?'화질 낮추기':'화질 높이기'};$('#qBtn').onclick=()=>{const hi=W.q>=3;W.setQ(hi?1:3);ls.set('q',hi?1:3);qUI()};
  $$('.fsBtn').forEach(b=>b.onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}});
  $('#endBtn').onclick=()=>{if(G2&&confirmTwice($('#endBtn'),'정말 끝낼까요?'))toLobby()};
- drawQR();connect();setInterval(()=>{dots();sendState()},2000);
+ save();drawQR();connect();setInterval(()=>{dots();sendState()},2000);
 
  if(!has3D()){$('#boot b').textContent='이 컴퓨터에서는 3D 화면을 열 수 없어요. 크롬이나 엣지 브라우저로 열어 주세요';return}
  W=makeWorld($('#cv'));W.q=ls.get('q',3);if(W.q<3)W.lockQ=true;W.applyQ();W.onQ=qUI;qUI();ropeShow(false);if(DEMO&&!ids().length)addBot(11);else roster();
